@@ -1,0 +1,23 @@
+# Build output and old Windows package (too large for GitHub)
+dist/
+pc/
+
+# Old 2D prototype
+game.js
+
+# Deployed copy of the site (built from the root files)
+site/public/
+site/site-id.txt
+
+# Screenshots and test images
+*.png
+*.jpg
+*.jpeg
+*.webp
+agents/*.png
+
+# Local tool files
+.depot/
+.freebuff-browser-*
+agents/server.log
+agents/server.pid
