@@ -1,0 +1,10 @@
+{
+  "id": "integrator-world",
+  "status": "done",
+  "pct": 100,
+  "step": "world3d.js integration audited and verified",
+  "updated": 1797432067272,
+  "updatedAt": "2026-12-16T14:41:07.272Z",
+  "startedAt": "2026-12-16T14:38:19.722Z",
+  "finishedAt": "2026-12-16T14:41:07.272Z"
+}

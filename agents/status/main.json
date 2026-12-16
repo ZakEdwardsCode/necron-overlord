@@ -1,0 +1,10 @@
+{
+  "id": "main",
+  "status": "done",
+  "pct": 100,
+  "step": "New build is live and browser-tested: realistic map, 3D models, centre-crosshair camera with floor aim, wall collision, wave 5 boss",
+  "updated": 1797432899813,
+  "updatedAt": "2026-12-16T14:54:59.813Z",
+  "startedAt": "2026-12-16T13:42:59.004Z",
+  "finishedAt": "2026-12-16T14:54:59.813Z"
+}
