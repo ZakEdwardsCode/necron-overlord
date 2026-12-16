@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#04090a" />
+  <title>NECRON — Wrath of the Tomb World</title>
+  <meta name="description" content="NECRON: Wrath of the Tomb World — a fast Warhammer 40,000 3D third-person swarm shooter. Play as a Necron Overlord and cut down Chaos Cultists, Hormagaunts, Chaos Space Marines, Ork Nobs and Thousand Sons Sorcerers." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NECRON" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23061212'/%3E%3Cpath d='M16 48V16l32 32V16' fill='none' stroke='%2374ffad' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="Necron 3D arena game"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="dangerVignette" aria-hidden="true"></div>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud" class="hud is-hidden">
+    <div class="hud-left panel">
+      <div class="vitals-head">
+        <span class="hud-label">INTEGRITY</span>
+        <span id="hpText" class="hud-value">100 / 100</span>
+      </div>
+      <div class="hp-track">
+        <div id="hpLag" class="hp-lag"></div>
+        <div id="hpFill" class="hp-fill"></div>
+      </div>
+      <div class="vitals-foot">
+        <span class="chip chip-core">LIVING METAL</span>
+        <span id="overdriveChip" class="chip chip-over">OVERDRIVE <b id="overdriveTime">0.0</b>s</span>
+      </div>
+    </div>
+
+    <div class="hud-center">
+      <div class="wave-box panel">
+        <div class="wave-top">
+          <span id="waveLabel" class="wave-label">WAVE 01</span>
+          <span class="wave-mode">SWARM <b>HARD</b> · MEGA ZERG</span>
+          <span id="enemyCount" class="enemy-count">INCOMING</span>
+        </div>
+        <div class="wave-track"><div id="waveFill" class="wave-fill"></div></div>
+      </div>
+      <div id="waveRoster" class="wave-roster"></div>
+      <div id="bossBar" class="boss-bar">
+        <div class="boss-head">
+          <span class="boss-tag">WARLORD</span>
+          <span id="bossName">ABADDON THE DESPOILER</span>
+        </div>
+        <div class="boss-track"><div id="bossFill" class="boss-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="hud-right panel">
+      <div class="score-row">
+        <span class="hud-label">SCORE</span>
+        <span id="scoreText" class="score-value">0</span>
+      </div>
+      <div class="score-row small">
+        <span class="hud-label">BEST</span>
+        <span id="bestText" class="best-value">0</span>
+      </div>
+      <div class="score-row small">
+        <span class="hud-label">FPS</span>
+        <span id="fpsText" class="best-value">60</span>
+      </div>
+      <div id="comboWrap" class="combo-wrap">
+        <div class="combo-row">
+          <span id="comboText">CHAIN ×1.0</span>
+          <span id="comboCount">0 KILLS</span>
+        </div>
+        <div class="combo-track"><div id="comboFill"></div></div>
+      </div>
+    </div>
+
+    <div class="abilities" id="abilities">
+      <div class="ability" data-ability="gauss">
+        <span class="ability-key">LMB</span>
+        <div class="ability-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v5M12 17v5M2 12h5M17 12h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+        </div>
+        <div class="ability-info"><span class="ability-name">Gauss Flayer</span><span class="ability-sub">Hold to fire</span></div>
+      </div>
+      <div class="ability" data-ability="sword">
+        <span class="ability-key">V</span>
+        <div class="ability-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3 8.5 13.5M6 11l7 7M4.5 16.5 7.5 19.5M3 21l3-3M15 3l6 0 0 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="cd-text"></span>
+        </div>
+        <div class="ability-info"><span class="ability-name">Hyperphase Sword</span><span class="ability-sub">Cleave · V</span></div>
+      </div>
+      <div class="ability" data-ability="tesla">
+        <span class="ability-key">Q / RMB</span>
+        <div class="ability-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.8 22 19.5 9.5H13L13 2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span class="cd-text"></span>
+        </div>
+        <div class="ability-info"><span class="ability-name">Tesla Arc</span><span class="ability-sub">Chain lightning</span></div>
+      </div>
+      <div class="ability" data-ability="phase">
+        <span class="ability-key">SPACE</span>
+        <div class="ability-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l7 7-7 7M11 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="cd-text"></span>
+        </div>
+        <div class="ability-info"><span class="ability-name">Phase Shift</span><span class="ability-sub">Dash + rift</span></div>
+      </div>
+      <div class="ability" data-ability="pulse">
+        <span class="ability-key">E</span>
+        <div class="ability-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="cd-text"></span>
+        </div>
+        <div class="ability-info"><span class="ability-name">Entropic Pulse</span><span class="ability-sub">Blast + slow</span></div>
+      </div>
+    </div>
+
+    <div id="lockHint" class="lock-hint">MOVE MOUSE TO AIM  ·  CENTRE CROSSHAIR  ·  HOLD CLICK TO FIRE  ·  V SWORD</div>
+    <div class="control-hint">WASD MOVE <i></i> MOUSE AIM <i></i> LMB FIRE <i></i> V SWORD <i></i> RMB/Q TESLA <i></i> ESC PAUSE <i></i> M MUTE</div>
+  </div>
+
+  <div id="banner" class="banner" aria-hidden="true">
+    <div id="bannerKicker" class="banner-kicker">WAVE 01</div>
+    <div id="bannerTitle" class="banner-title">THE TOMB STIRS</div>
+  </div>
+
+  <div id="systemBtns">
+    <button id="fsBtn" class="icon-btn" type="button" aria-label="Toggle fullscreen" title="Fullscreen (F)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="pauseBtn" class="icon-btn is-hidden" type="button" aria-label="Pause game" title="Pause (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4.2" height="16" rx="1" fill="currentColor"/><rect x="13.8" y="4" width="4.2" height="16" rx="1" fill="currentColor"/></svg>
+    </button>
+    <button id="muteBtn" class="icon-btn" type="button" aria-label="Toggle sound" title="Sound (M)">
+      <svg id="volOn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4v-5Z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg id="volOff" viewBox="0 0 24 24" aria-hidden="true" class="is-hidden"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4v-5Z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <!-- ============ MAIN MENU ============ -->
+  <section id="menu" class="overlay overlay-menu">
+    <div class="menu-shell">
+      <div class="menu-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span>THE TOMB WORLD AWAKENS</div>
+        <h1 class="game-title">
+          <span class="title-main">NECRON</span>
+          <span class="title-sub">WRATH OF THE TOMB WORLD</span>
+        </h1>
+        <div class="mode-badge">WARHAMMER 40,000 · OVER-THE-SHOULDER · SWARM HARD · MEGA ZERG</div>
+        <p class="menu-lede">You are a Necron Overlord. Chaos Cultists, Hormagaunts, Chaos Space Marines, Ork Nobs and Thousand Sons Sorcerers have breached your tomb world. The swarm is endless — a mega horde that keeps growing. Cut it down. Make the galaxy remember your name.</p>
+        <div class="menu-roster">NECRON OVERLORD vs CHAOS CULTISTS · HORMAGAUNTS · CHAOS SPACE MARINES · ORK NOBS · THOUSAND SONS SORCERERS · CHAOS WARLORDS</div>
+
+        <div class="menu-abilities">
+          <div class="menu-ab"><span class="menu-key">LMB</span><div><b>Gauss Flayer</b><small>Hold click to fire. Move the mouse to aim. The crosshair in the middle is your aim — you can even aim at the floor.</small></div></div>
+          <div class="menu-ab"><span class="menu-key">V</span><div><b>Hyperphase Sword</b><small>Cleave every enemy in a wide arc and cut down their shots</small></div></div>
+          <div class="menu-ab"><span class="menu-key">RMB / Q</span><div><b>Tesla Arc</b><small>Chain lightning through the swarm</small></div></div>
+          <div class="menu-ab"><span class="menu-key">SPACE</span><div><b>Phase Shift</b><small>Dash through danger. You cannot be hurt</small></div></div>
+          <div class="menu-ab"><span class="menu-key">E</span><div><b>Entropic Pulse</b><small>Shockwave that slows enemies and erases shots</small></div></div>
+        </div>
+
+        <div class="menu-actions">
+          <button id="startBtn" class="btn btn-primary" type="button">
+            <span>AWAKEN THE DYNASTY</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button id="perfBtn" class="btn-install" type="button" title="Turn off extra effects for the highest frame rate">PERFORMANCE MODE: OFF</button>
+          <button id="installBtn" class="btn-install is-hidden" type="button" title="Install as an app on this device">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>INSTALL APP</span>
+          </button>
+          <div class="menu-best"><span>HIGHEST SCORE</span><b id="menuBest">0</b></div>
+        </div>
+        <div class="menu-foot">WASD MOVE <i></i> MOUSE AIM <i></i> LMB FIRE <i></i> V SWORD <i></i> SPACE DASH <i></i> ESC PAUSE <i></i> M MUTE</div>
+      </div>
+      <div class="menu-side" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ BOON PICKER ============ -->
+  <section id="boonOverlay" class="overlay overlay-center is-hidden">
+    <div class="modal boon-modal">
+      <div id="boonEyebrow" class="eyebrow centered">WAVE 01 CLEARED</div>
+      <h2 class="modal-title">CHOOSE A <span>TOMB BOON</span></h2>
+      <p class="modal-sub">The living metal adapts. Pick one upgrade before the next wave.</p>
+      <div id="boonCards" class="boon-cards"></div>
+      <div id="boonMeta" class="boon-meta"></div>
+    </div>
+  </section>
+
+  <!-- ============ PAUSE ============ -->
+  <section id="pauseOverlay" class="overlay overlay-center is-hidden">
+    <div class="modal pause-modal">
+      <div class="eyebrow centered">THE TOMB WAITS</div>
+      <h2 class="modal-title">PAUSED</h2>
+      <div id="pauseStats" class="pause-stats"></div>
+      <div class="pause-buttons">
+        <button id="resumeBtn" class="btn btn-primary" type="button">RESUME</button>
+        <button id="restartBtn" class="btn btn-ghost" type="button">RESTART RUN</button>
+        <button id="quitBtn" class="btn btn-text" type="button">ABANDON TOMB</button>
+      </div>
+      <div class="menu-foot" style="justify-content:center">ESC RESUME <i></i> M MUTE</div>
+    </div>
+  </section>
+
+  <!-- ============ GAME OVER ============ -->
+  <section id="gameoverOverlay" class="overlay overlay-center is-hidden">
+    <div class="modal gameover-modal">
+      <div class="eyebrow centered danger">LIVING METAL OVERWHELMED</div>
+      <h2 class="modal-title gameover-title">FALLEN <span>OVERLORD</span></h2>
+      <p id="gameoverSub" class="modal-sub">The tomb falls silent... for now.</p>
+      <div id="newBest" class="new-best is-hidden">NEW HIGH SCORE</div>
+      <div class="result-grid">
+        <div class="result"><span>WAVE</span><b id="resWave">1</b></div>
+        <div class="result"><span>KILLS</span><b id="resKills">0</b></div>
+        <div class="result"><span>BEST CHAIN</span><b id="resCombo">0</b></div>
+        <div class="result accent"><span>SCORE</span><b id="resScore">0</b></div>
+      </div>
+      <div class="result-best">PERSONAL BEST <b id="resBest">0</b></div>
+      <div class="pause-buttons">
+        <button id="retryBtn" class="btn btn-primary" type="button"><span>REANIMATE</span><span class="btn-key">ENTER</span></button>
+        <button id="menuBtn" class="btn btn-ghost" type="button">MAIN MENU</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script type="module" src="game3d.js"></script>
+</body>
+</html>
