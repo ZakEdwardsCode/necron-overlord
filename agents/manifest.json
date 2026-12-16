@@ -1,0 +1,211 @@
+{
+  "title": "NECRON // BUILD COMMAND",
+  "gameUrl": "https://necron-overlord-gjuu3o-preview.freebuff.site/",
+  "agents": [
+    {
+      "id": "main",
+      "name": "Buffy — Main Agent",
+      "role": "Integrates every agent's work, tests, and deploys the game",
+      "order": 0,
+      "files": [
+        "game3d.js",
+        "world3d.js",
+        "index.html",
+        "style.css",
+        "sw.js"
+      ]
+    },
+    {
+      "id": "integrator-game",
+      "name": "IntegratorGame",
+      "role": "INTEGRATION: wires camera/aim, collision, swarm into game3d.js + index.html + style.css + sw.js",
+      "order": 0.1,
+      "files": [
+        "game3d.js",
+        "index.html",
+        "style.css",
+        "sw.js"
+      ]
+    },
+    {
+      "id": "integrator-world",
+      "name": "IntegratorWorld",
+      "role": "INTEGRATION: wires map modules, textures, atmosphere and all models into world3d.js",
+      "order": 0.2,
+      "files": [
+        "world3d.js"
+      ]
+    },
+    {
+      "id": "camera-aim",
+      "name": "Camera + Aim",
+      "role": "FIX AIM + CAMERA: cursor moves the camera, aim in the middle, can aim at the floor, no camera jumps",
+      "order": 1,
+      "files": [
+        "engine/camera.js"
+      ]
+    },
+    {
+      "id": "collision",
+      "name": "Collision",
+      "role": "FIX WALL PHASING: swept collision so nobody can phase through map walls, pillars, monolith or arena wall",
+      "order": 2,
+      "files": [
+        "engine/collision.js"
+      ]
+    },
+    {
+      "id": "swarm",
+      "name": "Swarm Hard",
+      "role": "SWARM HARD MEGA ZERG: huge, hard, fast wave generator and scaling",
+      "order": 3,
+      "files": [
+        "engine/swarm.js"
+      ]
+    },
+    {
+      "id": "map-core",
+      "name": "MapCore",
+      "role": "MAP: centre of the arena — hero tomb monolith, tiered plinth, crystal core, rune ring + obstacles",
+      "order": 4,
+      "files": [
+        "map/core.js"
+      ]
+    },
+    {
+      "id": "map-gate",
+      "name": "MapGate",
+      "role": "MAP: north gate — colossal arch, twin gate pylons, green energy field, dynastic emblem",
+      "order": 5,
+      "files": [
+        "map/gate.js"
+      ]
+    },
+    {
+      "id": "map-guardians",
+      "name": "MapGuardians",
+      "role": "MAP: two colossal Necron tomb guardian statues flanking the north gate",
+      "order": 6,
+      "files": [
+        "map/guardians.js"
+      ]
+    },
+    {
+      "id": "map-walls",
+      "name": "MapWalls",
+      "role": "MAP: perimeter — raised terrace, outer walls, buttresses, crenellations, corner towers",
+      "order": 7,
+      "files": [
+        "map/walls.js"
+      ]
+    },
+    {
+      "id": "map-pylons",
+      "name": "MapPylons",
+      "role": "MAP: four great energy pylons — bases, rune rings, crystal heads, sky beams + obstacles",
+      "order": 8,
+      "files": [
+        "map/pylons.js"
+      ]
+    },
+    {
+      "id": "map-cover",
+      "name": "MapCover",
+      "role": "MAP: battlefield cover — broken tomb walls, sarcophagi, columns, obelisks, crystal clusters + obstacles",
+      "order": 9,
+      "files": [
+        "map/cover.js"
+      ]
+    },
+    {
+      "id": "textures",
+      "name": "LookTextures",
+      "role": "GRAPHICS: PBR floor maps (albedo, bump, roughness, sigils) + tileable living-metal armour maps",
+      "order": 10,
+      "files": [
+        "map/textures.js"
+      ]
+    },
+    {
+      "id": "atmosphere",
+      "name": "Atmosphere",
+      "role": "GRAPHICS: light rig + deep-space sky dome shader + equirect reflection environment + fog/exposure spec",
+      "order": 11,
+      "files": [
+        "map/atmosphere.js"
+      ]
+    },
+    {
+      "id": "necron",
+      "name": "Necron",
+      "role": "NECRON 3D: Overlord body — skull face, glowing eyes, crown, ribcage core, pauldrons, cape, legs + rig",
+      "order": 12,
+      "files": [
+        "models/overlord.js"
+      ]
+    },
+    {
+      "id": "necron-arms",
+      "name": "NecronArms",
+      "role": "NECRON 3D: Hyperphase Sword + Gauss Flayer weapons with glowing phase blade and gauss coils",
+      "order": 13,
+      "files": [
+        "models/necron-arms.js"
+      ]
+    },
+    {
+      "id": "boss",
+      "name": "BossModel",
+      "role": "ENEMY 3D: Chaos Warlord (Abaddon-style) — black-gold terminator plate, topknot, claw, daemon sword, cape",
+      "order": 14,
+      "files": [
+        "models/boss.js"
+      ]
+    },
+    {
+      "id": "cultist",
+      "name": "Cultist",
+      "role": "ENEMY 3D: Chaos Cultist — ragged hooded robe, pale bone mask, autogun, chaos medallion",
+      "order": 15,
+      "files": [
+        "models/cultist.js"
+      ]
+    },
+    {
+      "id": "hound",
+      "name": "Hormagaunt",
+      "role": "ENEMY 3D: Tyranid Hormagaunt — crimson chitin, bone carapace, scything talons, tail",
+      "order": 16,
+      "files": [
+        "models/hound.js"
+      ]
+    },
+    {
+      "id": "gunner",
+      "name": "Marine",
+      "role": "ENEMY 3D: Chaos Space Marine — black power armour, brass trim, horned helm, backpack, heavy bolter",
+      "order": 17,
+      "files": [
+        "models/gunner.js"
+      ]
+    },
+    {
+      "id": "brute",
+      "name": "OrkNob",
+      "role": "ENEMY 3D: Ork Nob — hulking green brute, tusks, scrap armour, spiked pauldron, giant choppa",
+      "order": 18,
+      "files": [
+        "models/brute.js"
+      ]
+    },
+    {
+      "id": "sorcerer",
+      "name": "Sorcerer",
+      "role": "ENEMY 3D: Thousand Sons Sorcerer — blue-gold armour, tall golden headdress, cream robes, force staff",
+      "order": 19,
+      "files": [
+        "models/sorcerer.js"
+      ]
+    }
+  ]
+}
