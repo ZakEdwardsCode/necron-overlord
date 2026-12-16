@@ -1,0 +1,37 @@
+name: Add game files
+
+on:
+  push:
+    paths:
+      - '.github/workflows/add-game-files.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  add-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the game files from the live site
+        run: |
+          set -euo pipefail
+          BASE="https://necron-overlord-gjuu3o-preview.freebuff.site"
+          FILES="index.html style.css game3d.js world3d.js sw.js manifest.webmanifest vendor/three.module.min.js icons/icon-192.png icons/icon-256.png icons/icon-512.png icons/necron.ico engine/camera.js engine/collision.js engine/swarm.js map/atmosphere.js map/core.js map/cover.js map/gate.js map/guardians.js map/pylons.js map/textures.js map/walls.js models/boss.js models/brute.js models/cultist.js models/gunner.js models/hound.js models/necron-arms.js models/overlord.js models/sorcerer.js"
+          for f in $FILES; do
+            mkdir -p "$(dirname "$f")"
+            curl -fsSL --retry 3 --retry-delay 2 "$BASE/$f" -o "$f"
+          done
+          ls -la
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Add game source files"
+            git push
+          fi
