@@ -1,0 +1,4 @@
+[14:08:28] WORKING 5% · Started — reading existing pylon code — Reading world3d.js addPylon and context API
+[14:09:53] WORKING 30% · Read old addPylon + core style — Design fixed: octagonal plinth, fluted shaft, claw crown, crystal + halos, beam
+[14:09:53] WORKING 65% · Writing map/pylons.js — Wrote full pylon builder (~113 parts x 4 pylons)
+[14:10:37] DONE 100% · Verified map/pylons.js — 484 parts, 4 obstacles — node --check OK; mock-ctx test OK: 384 stone + 96 glow + 4 beams across 4 pylons (~121 parts each, ~6.7k tris), 4 circle obstacles r 1.35 h 5.5 at (+-13,+-13), min y 0, max crystal y 8.1, beam to 37.5, no parts outside +-31, no duplicates

@@ -1,0 +1,3 @@
+[14:13:16] WORKING 8% · Started — reading old perimeter reference — map-walls agent: designing terrace, outer walls, buttresses, crenellations, corner towers and side shrines
+[14:13:33] WORKING 65% · File written — running geometry self-test — map/walls.js written (~1000 parts expected); checking bounds, NaN and part count with a mock ctx
+[14:13:55] DONE 100% · Perimeter complete — 1100 parts, 0 bounds violations — map/walls.js: terrace + glow kerb, 5 wall runs with 34 rune bays / 39 buttresses / 61 merlons, 2 sealed side shrines, 4 corner towers with crystals+beams, 2 north gate end pilasters; syntax OK, mock-ctx test OK (0 bad parts, 0 solids inside |x|,|z|<31.9)

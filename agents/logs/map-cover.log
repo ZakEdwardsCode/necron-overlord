@@ -1,0 +1,4 @@
+[14:06:44] WORKING 5% · Started — reading context — Reading old cover code and context API
+[14:13:00] WORKING 25% · Designing cover layout — Chose 22 obstacle footprints (8 walls, 6 tombs, 2 columns, 2 obelisks, 4 crystal spires) + 8 low rubble pieces; writing map/cover.js
+[14:13:32] WORKING 70% · File written — validating layout + collisions — map/cover.js written; running syntax check and obstacle/layout validation
+[14:13:44] DONE 100% · Cover complete — 835 parts, 22 obstacles, all checks passed — map/cover.js: 8 broken walls + 6 sarcophagi + 2 columns + 2 rune obelisks + 4 crystal spires + 8 low rubble. Syntax OK; bounds/core/spawn/lane/pylon checks pass; min obstacle gap 1.61 m

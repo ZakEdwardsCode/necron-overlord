@@ -1,0 +1,4 @@
+[14:16:21] WORKING 8% · Designing Chaos Cultist — Reading contract; planning hood, bone mask, robe, autogun, dagger parts
+[14:16:41] WORKING 55% · Wrote models/cultist.js — 80+ parts: hooded robe, bone mask, glowing eyes, autogun, dagger, medallion
+[14:16:46] WORKING 90% · Syntax + part validation passed — 94 body parts, 5 glow parts, 0 bad parts; bounds y 0..1.95, width 0.55 half, gun tip z 1.25
+[14:16:46] DONE 100% · Chaos Cultist model complete — models/cultist.js ready: hooded crimson robe, pointed cowl, pale bone gas mask with dark sockets + glowing orange lenses, brass chaos-star medallion, crossed straps, autogun, jagged dagger, ragged hem and cloak

@@ -1,0 +1,5 @@
+[13:58:16] WORKING 5% · Started — reading context — reading old camera, aim and pointer code in game3d.js
+[13:58:24] WORKING 20% · Context read — designing rig + aim solver — old bugs confirmed: pitch clamp -0.36..0.12, fixed look height, aimPoint y=1.25, enemy snap, edge-look
+[14:00:09] WORKING 45% · Design ready — writing engine/camera.js — shoulder orbit pivot, floor/wall/obstacle slide-in, centre-ray aim solver with enemy cylinder pick and floor hit
+[14:01:16] WORKING 85% · File written — tests run — 24/25 assertions passed; the 1 fail was a bad test (single mouse event is capped at 160px, clamp needs repeated events — verified PASS)
+[14:01:24] DONE 100% · Complete — engine/camera.js ready — orbit shoulder rig, look() pitch -1.18..0.55, centre-ray aim solver with enemy cylinder pick and floor hit; syntax check OK, 25/25 test assertions pass

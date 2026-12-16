@@ -1,0 +1,4 @@
+[14:14:11] WORKING 5% · Started — reading existing weapon code — opened world3d.js sword/rifle reference
+[14:17:17] WORKING 30% · Design done — writing sword + flayer geometry — researched old sword/rifle layout; planned blade, guard, rails, coils
+[14:18:00] WORKING 85% · File written — geometry test passed — swordPivot under armL (43 meshes, blade +Z tip 2.64), rifle under body (39 meshes, muzzle body-local -0.56,1.44,1.36); all finite
+[14:18:00] DONE 100% · Complete — models/necron-arms.js — Hyperphase Sword + Gauss Flayer builders exported and tested with real THREE geometry

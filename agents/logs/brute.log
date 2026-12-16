@@ -1,0 +1,5 @@
+[14:23:37] WORKING 5% · Started — reading context — Reading old Ork model and geometry helpers
+[14:25:46] WORKING 20% · Designing the Ork Nob — Read old Ork model + sibling model style; designing hulking green Nob with tusks, scrap armour, spiked pauldron, bosspole, giant choppa
+[14:26:05] WORKING 60% · Writing models/brute.js — File written: 3m Ork Nob with green skin, tusks, iron jaw, iron scalp plate, topknot, spiked pauldron, chest plates, bosspole banner, giant choppa
+[14:26:36] WORKING 85% · Checking syntax + part data — Trimmed sphere count for vertex budget; verifying all parts
+[14:26:36] DONE 100% · Ork Nob model complete — models/brute.js done: 118 body + 2 glow parts, ~5.2k tris (~15.5k verts), all keys valid, node --check passes

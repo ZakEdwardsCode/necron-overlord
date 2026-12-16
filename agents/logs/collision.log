@@ -1,0 +1,4 @@
+[13:59:04] WORKING 20% · Writing swept collision module — Designed sub-stepped resolve/move, bounds clamp, segment shot blocking for obstacles
+[13:59:44] WORKING 60% · Testing collision + wall phasing cases — Module written; running tunnel, slide, corner, bounds, shot-block and fuzz tests
+[13:59:58] WORKING 85% · Re-running shot-block test with clean segment — f1 test segment reached the tall wall's padded edge; fixing the test range, module unchanged
+[14:00:04] DONE 100% · Collision module finished and tested — 12+ cases pass: 1.2 m sub-step anti-tunnel, 1.9/2.1 m walls, slide, corner, bounds (player 31.35, boss 30.2), shot-height blocking, NaN safety, 16,000-move fuzz. Exports: ARENA_WALL, resolveEntity, moveEntity, clearAt, segmentCircle, segmentBox, segmentBlocked.

@@ -1,0 +1,5 @@
+[14:10:09] WORKING 5% · Started — planning floor atlas + armour maps — reading assignment and existing floor code
+[14:11:55] WORKING 25% · Design done — writing floor atlas + armour maps — 1024 px floor atlas: 2.4 m slabs, 4 gold processional lanes, 26 m sigil (rings, compass, octagram, ankhs, medallions), puddles, dust, cracks; 512 px tileable living-metal maps
+[14:12:15] WORKING 70% · File written — running smoke test — map/textures.js created (525 lines)
+[14:12:31] WORKING 90% · All checks passed — node --check OK; smoke test 10/10 PASS; files: map/textures.js only
+[14:12:31] DONE 100% · Complete — floor atlas + armour maps ready — 2 exports: createFloorTextures -> {map,bumpMap,roughnessMap}; createArmorMaps -> {bumpMap,roughnessMap}; 525 lines

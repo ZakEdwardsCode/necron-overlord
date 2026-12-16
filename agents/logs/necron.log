@@ -1,0 +1,5 @@
+[14:14:12] WORKING 5% · Started — reading context — Reading Overlord animation contract in world3d.js and checking models/ dir
+[14:17:15] WORKING 20% · Designing Overlord body — Mapped animation rig keys, palette and proportions; starting to write models/overlord.js
+[14:18:34] WORKING 65% · Wrote Overlord body model — models/overlord.js written: legs, tassets, ribcage core, back pack, pauldrons, arms, skull head, crown, cape; 8 shared materials
+[14:20:22] WORKING 90% · Merged draw calls + smoke test — Static meshes merged per material (353 -> 47 meshes, ~11.9k tris); runtime build test with real Three.js and necron-arms.js passed, all record keys present
+[14:20:22] DONE 100% · Overlord model complete — models/overlord.js: skeleton-overlord body, skull face, crown, ribcage core, back pack, pauldrons, arms, legs, cape + merged static meshes; weapons built by necron-arms.js

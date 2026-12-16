@@ -1,0 +1,4 @@
+[14:27:10] WORKING 5% · Started — checking conventions — Gunner sub-agent online: designing the Chaos Space Marine model
+[14:30:04] WORKING 40% · Design locked — black-gold CSM, horns, pauldrons, heavy bolter — Planned 111 body parts + 5 glow parts: skull buckle, chain/leather, brute tabard, chaos star, exhaust stacks, 3-ring heavy bolter
+[14:30:04] WORKING 75% · Wrote models/gunner.js and validated parts — node --check OK; part validator: 0 bad, 111 body + 5 glow, ~4.5k tris, bounds y 0.00-2.57 m
+[14:30:04] DONE 100% · Chaos Space Marine model finished — models/gunner.js: 147 lines, 111 body + 5 glow parts, ~4472 tris, faces +Z, feet at y=0, height ~2.35 m (+horns 2.56 m)

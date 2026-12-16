@@ -1,0 +1,4 @@
+[13:58:16] WORKING 5% · Started — reading context — Reading old guardian code and ctx contract
+[14:02:59] WORKING 25% · Design done — writing map/guardians.js — Planned 2 mirrored 14.5 m Necron guardian statues: stepped rune plinth, layered legs/tassets/chest core, pauldrons, pharaoh headdress + crown, planted great sword + ankh staff
+[14:03:48] WORKING 70% · File written + syntax OK — map/guardians.js written; 658 parts total (329 per statue), apex 14.5 m, X ±23.3, Z -38.83..-33.18; rendering a quick front-view preview to check silhouette
+[14:04:08] DONE 100% · Statues verified — map/guardians.js complete: 2 mirrored 14.5 m Necron guardian statues (329 parts each), stepped rune plinths, layered armour, chest/eye/core glow, nemes headdress + crown, planted great sword and ankh staff. Bounds X ±23.3, Z -38.83..-33.18 (outside playable area), no obstacles required. Front preview saved in agents/guardians-close.png

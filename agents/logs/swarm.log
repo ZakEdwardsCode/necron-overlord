@@ -1,0 +1,5 @@
+[13:58:16] WORKING 5% · Started — reading context — reading old wave code in game3d.js
+[13:59:34] WORKING 25% · Design done — writing engine/swarm.js — old buildWave/scaling read; tuned MEGA ZERG points budget
+[13:59:52] WORKING 60% · engine/swarm.js written — running tests — file created; now checking wave sizes, caps and boss rules
+[13:59:59] WORKING 90% · Tests pass — all 20 waves validated — boss first on 5/10/15/20; caps hold; wave 9+ = 380 enemies; boss adds 79, 152, 220
+[13:59:59] DONE 100% · engine/swarm.js complete — exports SWARM, COSTS, BOSS_ADD_CAP, BOSS_BASE, scaleForWave, wavePoints, waveComp, spawnInterval, bossTier, bossStats; node --check + 20-wave test passed
